@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Rafi A — PLM Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0b0f14;
+  --surface:  #121820;
+  --card:     #161d27;
+  --border:   #1e2a38;
+  --blue:     #4a9eff;
+  --blue-dim: #1a3a5c;
+  --teal:     #2dd4bf;
+  --text:     #d4dde8;
+  --muted:    #6b7f94;
+  --white:    #eef2f7;
+  --r:        10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 6%;
+  background: rgba(11,15,20,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--blue);
+  letter-spacing: 0.05em;
+}
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 6% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(74,158,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,158,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-glow {
+  position: absolute; top: -120px; right: -80px; z-index: 0;
+  width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,158,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 780px; }
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 32px; height: 1px;
+  background: var(--teal);
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+
+.btn-primary {
+  padding: 13px 28px;
+  background: var(--blue);
+  color: #fff;
+  border: none; border-radius: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: #6ab0ff; transform: translateY(-1px); }
+
+.btn-ghost {
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ─── PLM PIPELINE (signature element) ─── */
+.pipeline {
+  display: flex; align-items: center; gap: 0;
+  position: relative;
+}
+
+.pipe-node {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  position: relative; z-index: 1;
+}
+
+.pipe-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: border-color 0.3s, background 0.3s;
+  animation: pulse-node 3s ease-in-out infinite;
+}
+
+.pipe-node:nth-child(1) .pipe-dot { animation-delay: 0s; }
+.pipe-node:nth-child(3) .pipe-dot { animation-delay: 0.4s; }
+.pipe-node:nth-child(5) .pipe-dot { animation-delay: 0.8s; }
+.pipe-node:nth-child(7) .pipe-dot { animation-delay: 1.2s; }
+.pipe-node:nth-child(9) .pipe-dot { animation-delay: 1.6s; }
+.pipe-node:nth-child(11) .pipe-dot { animation-delay: 2.0s; }
+
+@keyframes pulse-node {
+  0%, 100% { border-color: var(--border); background: var(--card); }
+  50% { border-color: var(--blue); background: var(--blue-dim); }
+}
+
+.pipe-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pipe-line {
+  height: 2px; flex: 1;
+  background: linear-gradient(90deg, var(--border), var(--blue-dim), var(--border));
+  position: relative; overflow: hidden; min-width: 20px;
+}
+
+.pipe-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  animation: flow 2.5s linear infinite;
+}
+
+.pipe-node:nth-child(2)  .pipe-line::after { animation-delay: 0.2s; }
+.pipe-node:nth-child(4)  .pipe-line::after { animation-delay: 0.6s; }
+.pipe-node:nth-child(6)  .pipe-line::after { animation-delay: 1.0s; }
+.pipe-node:nth-child(8)  .pipe-line::after { animation-delay: 1.4s; }
+.pipe-node:nth-child(10) .pipe-line::after { animation-delay: 1.8s; }
+
+@keyframes flow {
+  0%   { left: -100%; }
+  100% { left: 160%; }
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 90px 6%; }
+section + section { border-top: 1px solid var(--border); }
+
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+}
+
+/* ─── ABOUT ─── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 22px;
+}
+
+.stat-card .num {
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-card .lbl {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ─── SKILLS ─── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.skill-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.skill-card-icon { font-size: 22px; margin-bottom: 14px; }
+
+.skill-card-title {
+  font-weight: 600;
+  color: var(--white);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tag {
+  background: rgba(74,158,255,0.08);
+  border: 1px solid rgba(74,158,255,0.2);
+  color: var(--blue);
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* ─── EXPERIENCE ─── */
+.exp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--blue), var(--teal));
+}
+
+.exp-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 12px;
+  margin-bottom: 24px;
+}
+
+.exp-role { font-size: 1.2rem; font-weight: 700; color: var(--white); }
+.exp-company { color: var(--blue); font-weight: 500; font-size: 14px; margin-top: 4px; }
+.exp-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.exp-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+.exp-list li {
+  padding-left: 20px;
+  position: relative;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.exp-list li::before {
+  content: '›';
+  position: absolute; left: 0;
+  color: var(--teal);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ─── PROJECTS ─── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.project-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+
+.project-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.badge-critical { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-recognition { background: rgba(45,212,191,0.12); color: var(--teal); border: 1px solid rgba(45,212,191,0.3); }
+.badge-analytics { background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.25); }
+
+.project-title { font-weight: 600; color: var(--white); font-size: 15px; margin-bottom: 10px; }
+.project-desc { color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+
+/* ─── EDUCATION ─── */
+.edu-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 32px 36px;
+  display: flex; align-items: center; gap: 28px;
+  flex-wrap: wrap;
+}
+
+.edu-icon {
+  font-size: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  line-height: 1;
+}
+
+.edu-degree { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.edu-school { color: var(--blue); font-size: 14px; margin-bottom: 6px; }
+.edu-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ─── LANGUAGES ─── */
+.lang-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.lang-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 28px;
+  text-align: center;
+  min-width: 120px;
+}
+
+.lang-name { font-weight: 600; color: var(--white); font-size: 15px; margin-bottom: 6px; }
+.lang-level { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); }
+
+.lang-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.lang-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+}
+
+/* ─── CONTACT ─── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 600px;
+}
+
+.contact-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 24px;
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.contact-item:hover { border-color: var(--blue); }
+
+.contact-icon { font-size: 20px; }
+.contact-label { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.contact-value { font-size: 13px; color: var(--white); font-weight: 500; margin-top: 2px; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 32px 6%;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+
+footer p { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .pipeline { display: none; }
+  .hero h1 { font-size: 2.2rem; }
+  section { padding: 60px 5%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MR_A // PLM</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">PLM Engineer · Chennai, India</div>
+
+    <h1>Mohamed<br>Rafi <span>A.</span></h1>
+
+    <p class="hero-sub">
+      Bridging product data, engineering change, and supply chain through
+      SAP MM, Windchill PDMLink, and precision master data management —
+      two years building reliable product lifecycles at Vestas Wind Technology.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-ghost">View experience</a>
+    </div>
+
+    <!-- SIGNATURE: PLM Pipeline -->
+    <div class="pipeline">
+      <div class="pipe-node">
+        <div class="pipe-dot">📐</div>
+        <div class="pipe-label">Design</div>
+      </div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node">
+        <div class="pipe-dot">🔩</div>
+        <div class="pipe-label">BOM</div>
+      </div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node">
+        <div class="pipe-dot">🔄</div>
+        <div class="pipe-label">ECM</div>
+      </div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node">
+        <div class="pipe-dot">📦</div>
+        <div class="pipe-label">SAP MM</div>
+      </div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node">
+        <div class="pipe-dot">🗄️</div>
+        <div class="pipe-label">MDM</div>
+      </div>
+      <div class="pipe-line"></div>
+      <div class="pipe-node">
+        <div class="pipe-dot">✅</div>
+        <div class="pipe-label">Release</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Background</div>
+  <div class="section-title">About Me</div>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm a detail-oriented PLM Engineer with two years of hands-on experience in product lifecycle and master data management at <strong style="color:var(--white)">Vestas Wind Technology India</strong> — one of the world's leading wind energy companies.
+      </p>
+      <p>
+        My work sits at the intersection of engineering, procurement, and manufacturing: keeping product data accurate, change-controlled, and flowing cleanly between systems. I specialize in Windchill PDMLink for version and revision control, SAP MM for material and supply chain processes, and multi-level BOM creation that supports real service operations.
+      </p>
+      <p>
+        Beyond the tools, what I care about is reducing rework, improving data quality, and making sure cross-functional teams — from engineering to procurement to MDM — are always working from the same source of truth.
+      </p>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="num">2+</div>
+        <div class="lbl">Years at Vestas</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">ECM</div>
+        <div class="lbl">Change Management</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">P70</div>
+        <div class="lbl">P80 Turbine Programs</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">MDM</div>
+        <div class="lbl">Master Data Governance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills & Tools</div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🗂️</div>
+      <div class="skill-card-title">PLM & PDM</div>
+      <div class="skill-tags">
+        <span class="tag">Windchill PDMLink</span>
+        <span class="tag">WT Parts</span>
+        <span class="tag">Version Control</span>
+        <span class="tag">Revision Control</span>
+        <span class="tag">Traceability</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📦</div>
+      <div class="skill-card-title">SAP MM</div>
+      <div class="skill-tags">
+        <span class="tag">Material Master</span>
+        <span class="tag">Procurement</span>
+        <span class="tag">Inventory</span>
+        <span class="tag">Supply Chain</span>
+        <span class="tag">UNSPSC</span>
+        <span class="tag">ECCMA</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🔩</div>
+      <div class="skill-card-title">BOM & Task Lists</div>
+      <div class="skill-tags">
+        <span class="tag">Multi-level BOM</span>
+        <span class="tag">BOM Creation</span>
+        <span class="tag">Task List Mgmt</span>
+        <span class="tag">Service Ops</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🔄</div>
+      <div class="skill-card-title">Engineering Change Mgmt</div>
+      <div class="skill-tags">
+        <span class="tag">Impact Analysis</span>
+        <span class="tag">ECM Approvals</span>
+        <span class="tag">Change Control</span>
+        <span class="tag">Integration</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🗄️</div>
+      <div class="skill-card-title">Master Data Management</div>
+      <div class="skill-tags">
+        <span class="tag">MDM Governance</span>
+        <span class="tag">Data Quality</span>
+        <span class="tag">Metadata Standards</span>
+        <span class="tag">Downstream Integration</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-title">Analytics & Reporting</div>
+      <div class="skill-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">DAX</span>
+        <span class="tag">Data Modeling</span>
+        <span class="tag">KPI Dashboards</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Work Experience</div>
+
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">Junior PLM Engineer</div>
+        <div class="exp-company">Vestas Wind Technology India · Chennai</div>
+      </div>
+      <div class="exp-period">Nov 2023 → Present · 2+ Years</div>
+    </div>
+
+    <ul class="exp-list">
+      <li>Managed inventory, procurement, and supply chain processes in SAP MM; ensured accurate material master data and smooth material flows across the organization.</li>
+      <li>Coordinated Engineering Change Management (ECM) — including impact analysis and approvals — integrating design modifications with minimal disruption to operations.</li>
+      <li>Built and maintained accurate multi-level BOMs and Task Lists to support service and production operations end-to-end.</li>
+      <li>Governed product data, documentation, and version/revision control using Windchill PDMLink; enforced metadata standards and full traceability.</li>
+      <li>Created and controlled WT Parts and materials aligned to engineering naming conventions, working with UNSPSC and ECCMA classification attributes.</li>
+      <li>Collaborated cross-functionally with engineering, manufacturing, procurement, service, and MDM teams to align product data with business needs.</li>
+      <li>Supported PLM workflow improvements to reduce rework, improve data quality, and enable consistent downstream integration across service parts and MDM.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Impact</div>
+  <div class="section-title">Key Projects</div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-badge badge-critical">Critical · P70 &amp; P80</div>
+      <div class="project-title">Critical Turbine Stop Resolution</div>
+      <div class="project-desc">
+        Supported rapid root-cause and remediation during a high-criticality turbine stop event. Validated materials, coordinated urgent ECMs, and updated material records — contributing to faster system recovery where speed directly impacted wind energy output.
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-badge badge-recognition">Recognition</div>
+      <div class="project-title">Stakeholder Recognition Award</div>
+      <div class="project-desc">
+        Received formal recognition from stakeholders for effective cross-functional collaboration and proactive communication during critical change events and high-stakes ECM implementations across engineering, procurement, and service teams.
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-badge badge-analytics">Analytics</div>
+      <div class="project-title">PLM/MDM Power BI Dashboards</div>
+      <div class="project-desc">
+        Built operational dashboards tracking PLM and MDM metrics including change cycle time, team KPIs, and data quality indicators — improving leadership visibility and enabling faster, data-driven decision making for the product data function.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic</div>
+  <div class="section-title">Education</div>
+
+  <div class="edu-card reveal">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Engineering — Electrical &amp; Electronics</div>
+      <div class="edu-school">Thanthai Periyar Government Institute of Technology</div>
+      <div class="edu-year">Graduated May 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="section-label">Communication</div>
+  <div class="section-title">Languages</div>
+
+  <div class="lang-grid reveal">
+    <div class="lang-card">
+      <div class="lang-name">Tamil</div>
+      <div class="lang-level">Native</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">English</div>
+      <div class="lang-level">Fluent</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:92%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Hindi</div>
+      <div class="lang-level">Reading &amp; Writing</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:60%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Arabic</div>
+      <div class="lang-level">Reading</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:35%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Reach Out</div>
+  <div class="section-title">Contact</div>
+
+  <div class="contact-grid reveal">
+    <a class="contact-item" href="mailto:rafirahim712@gmail.com">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">rafirahim712@gmail.com</div>
+      </div>
+    </a>
+    <a class="contact-item" href="tel:+919360172567">
+      <div class="contact-icon">📱</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+91 93601 72567</div>
+      </div>
+    </a>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Chennai, Tamil Nadu 600129</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">💼</div>
+      <div>
+        <div class="contact-label">Current Role</div>
+        <div class="contact-value">Junior PLM Engineer · Vestas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Mohamed Rafi A · PLM Engineer · Chennai</p>
+  <p>Built with precision — like good product data.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // stagger children if multiple
+      e.target.querySelectorAll('.reveal').forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.08}s`;
+        child.classList.add('visible');
+      });
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
